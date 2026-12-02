@@ -5,3 +5,8 @@ local.properties
 *.iml
 .kotlin/
 captures/
+
+# Signing keys never go in git
+*.jks
+*.keystore
+keystore.properties

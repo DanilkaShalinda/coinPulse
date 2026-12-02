@@ -20,8 +20,23 @@ android {
         versionName = "1.0.0"
     }
 
+    // Release signing reads the upload key from ~/.gradle/gradle.properties or environment variables,
+    // never from the repo. Without them, release builds are unsigned (as on CI).
+    val uploadKey = UploadKey.from(providers)
+    signingConfigs {
+        if (uploadKey != null) {
+            create("upload") {
+                storeFile = file(uploadKey.storeFile)
+                storePassword = uploadKey.storePassword
+                keyAlias = uploadKey.keyAlias
+                keyPassword = uploadKey.keyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
+            signingConfig = signingConfigs.findByName("upload")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -98,4 +113,19 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
     testImplementation(libs.okhttp.mockwebserver)
+}
+
+/** The Play upload key, if it's configured on this machine. */
+data class UploadKey(val storeFile: String, val storePassword: String, val keyAlias: String, val keyPassword: String) {
+    companion object {
+        fun from(providers: ProviderFactory): UploadKey? {
+            fun value(name: String) = providers.gradleProperty(name).orElse(providers.environmentVariable(name)).orNull
+            return UploadKey(
+                storeFile = value("COINPULSE_UPLOAD_STORE_FILE") ?: return null,
+                storePassword = value("COINPULSE_UPLOAD_STORE_PASSWORD") ?: return null,
+                keyAlias = value("COINPULSE_UPLOAD_KEY_ALIAS") ?: return null,
+                keyPassword = value("COINPULSE_UPLOAD_KEY_PASSWORD") ?: return null
+            )
+        }
+    }
 }
