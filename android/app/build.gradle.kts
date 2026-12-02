@@ -13,7 +13,7 @@ android {
     compileSdkMinor = 1
 
     defaultConfig {
-        applicationId = "app.coinpulse.android"
+        applicationId = "app.coinpulse.menubar"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
