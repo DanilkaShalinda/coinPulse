@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CoinPulse</string>
+
+    <!-- Tabs -->
+    <string name="tab_watchlist">Watchlist</string>
+    <string name="tab_alerts">Alerts</string>
+    <string name="tab_settings">Settings</string>
+
+    <!-- Status -->
+    <string name="status_live">Live</string>
+    <string name="status_connecting">Connecting</string>
+    <string name="updated_ago">Updated %1$s</string>
+    <string name="never">never</string>
+    <string name="badge_perp" translatable="false">PERP</string>
+
+    <!-- Actions -->
+    <string name="action_refresh">Refresh</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_add">Add</string>
+    <string name="action_pin">Pin</string>
+    <string name="action_unpin">Unpin</string>
+    <string name="action_pin_long">Pin to widgets &amp; lock screen</string>
+    <string name="action_move_up">Move up</string>
+    <string name="action_move_down">Move down</string>
+    <string name="action_remove">Remove</string>
+    <string name="action_remove_symbol">Remove %1$s</string>
+    <string name="action_open_binance">Binance</string>
+    <string name="action_save">Save</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_delete_alert">Delete alert</string>
+
+    <!-- Watchlist -->
+    <string name="search_hint">Search tokens (e.g. sol or solana)</string>
+    <string name="search_loading">Loading token list…</string>
+    <string name="search_no_match">No matches. Press Enter to try “%1$s”.</string>
+    <string name="search_volume">Vol %1$s</string>
+    <string name="watchlist_empty_title">Your watchlist is empty</string>
+    <string name="watchlist_empty_body">Search for a token above to start tracking it.</string>
+    <plurals name="watchlist_footer">
+        <item quantity="one">%1$d token · %2$d pinned · Binance · Long-press a row for more</item>
+        <item quantity="other">%1$d tokens · %2$d pinned · Binance · Long-press a row for more</item>
+    </plurals>
+
+    <!-- Messages -->
+    <string name="msg_already_added">%1$s is already in your list.</string>
+    <string name="msg_not_listed">“%1$s” isn\'t listed on Binance.</string>
+    <string name="msg_unreachable">Can\'t reach Binance. Check your connection.</string>
+    <string name="msg_invalid">Type a token symbol or name.</string>
+    <string name="msg_notifications_off">Alert saved, but notifications are off for CoinPulse.</string>
+
+    <!-- Coin details -->
+    <string name="stat_high">24h high</string>
+    <string name="stat_low">24h low</string>
+    <string name="stat_volume">Volume 24h</string>
+    <string name="stat_open">Open 24h</string>
+    <string name="stat_pair">Pair</string>
+    <string name="stat_change">24h</string>
+    <string name="pair_spot">%1$s/USDT</string>
+    <string name="pair_perp">%1$s/USDT perp</string>
+
+    <!-- Alerts -->
+    <string name="alerts_title_coin">Price alerts</string>
+    <string name="alerts_coin_body">Get a sound and vibration when %1$s crosses a price or makes a big move.</string>
+    <string name="alerts_empty_title">No alerts yet</string>
+    <string name="alerts_empty_body" formatted="false">Open a coin on the Watchlist and tap a preset like +5%, a custom price, or Big move.</string>
+    <string name="alert_above">Above %1$s</string>
+    <string name="alert_below">Below %1$s</string>
+    <string name="alert_move">Moves ±%1$s%% in %2$s</string>
+    <string name="alert_last_fired">last alert %1$s</string>
+    <string name="alert_done">done</string>
+    <string name="repeat_once">Once</string>
+    <string name="repeat_every_time">Every time</string>
+    <string name="preset_custom_price">Custom price…</string>
+    <string name="preset_big_move">Big move…</string>
+    <string name="dialog_price_title">Alert me when %1$s reaches</string>
+    <string name="dialog_now">Now %1$s</string>
+    <string name="dialog_rises_above">Rises above · now %1$s</string>
+    <string name="dialog_falls_below">Falls below · now %1$s</string>
+    <string name="dialog_move_title">Big move on %1$s</string>
+    <string name="dialog_moves_at_least">Moves at least</string>
+    <string name="dialog_within">Within</string>
+    <string name="live_alerts">Live alerts</string>
+    <string name="live_alerts_desc">Checks every 20 seconds instead of every 15 minutes. Keeps a price notification on screen and uses more battery.</string>
+
+    <!-- Settings -->
+    <string name="settings_lock_screen">Lock screen &amp; status bar</string>
+    <string name="settings_ticker">Price notification</string>
+    <string name="settings_ticker_desc">Shows your pinned coins on the lock screen and in the notification shade.</string>
+    <string name="settings_status_bar">Price in status bar</string>
+    <string name="settings_status_bar_desc">Draws your first pinned coin\'s price as the notification icon, e.g. “60.1K”.</string>
+    <string name="settings_pin_hint">Pin coins on the Watchlist to choose what appears here and on the home screen widgets.</string>
+    <string name="settings_alerts_hint">Without Live alerts, Android checks your alerts about every 15 minutes, even when CoinPulse is closed. Quick spikes in between are still caught.</string>
+    <string name="settings_sounds">Sounds &amp; vibration</string>
+    <string name="settings_sounds_desc">Each alert type has its own sound and a heartbeat vibration, so you can tell them apart without looking.</string>
+    <string name="settings_open_system">Change sounds, silence or Do Not Disturb…</string>
+    <string name="settings_about">About</string>
+    <string name="settings_about_data">Prices: Binance public market data (USDT ≈ USD). No account or API key.</string>
+    <string name="settings_about_privacy">No ads, analytics or tracking. Everything is stored on this phone.</string>
+    <string name="test_up">▲ Up</string>
+    <string name="test_down">▼ Down</string>
+    <string name="test_big">⚡ Big move</string>
+
+    <!-- Notifications -->
+    <string name="channel_up">Price up alerts</string>
+    <string name="channel_up_desc">A coin rose past your price.</string>
+    <string name="channel_down">Price down alerts</string>
+    <string name="channel_down_desc">A coin fell past your price.</string>
+    <string name="channel_big">Big move alerts</string>
+    <string name="channel_big_desc">A coin moved a lot in a short time.</string>
+    <string name="channel_ticker">Live prices</string>
+    <string name="channel_ticker_desc">Your pinned coins on the lock screen and status bar.</string>
+    <string name="notif_rose_above">%1$s rose above %2$s</string>
+    <string name="notif_fell_below">%1$s fell below %2$s</string>
+    <string name="notif_big_up">%1$s is up %2$s in %3$s</string>
+    <string name="notif_big_down">%1$s is down %2$s in %3$s</string>
+    <string name="notif_now">Now %1$s</string>
+    <string name="notif_change_24h">24h %1$s</string>
+    <string name="notif_alert_done">alert turned off</string>
+    <string name="ticker_live_on">Live alerts on</string>
+    <string name="ticker_empty">Add coins in CoinPulse</string>
+
+    <!-- Widgets -->
+    <string name="widget_watchlist_name">CoinPulse watchlist</string>
+    <string name="widget_watchlist_desc">Your pinned coins with price and 24h change</string>
+    <string name="widget_coin_name">CoinPulse coin</string>
+    <string name="widget_coin_desc">One coin, big. Tap its name to switch coins</string>
+</resources>

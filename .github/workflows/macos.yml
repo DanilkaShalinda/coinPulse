@@ -1,0 +1,22 @@
+name: macOS
+
+on:
+  push:
+    branches: [main]
+    paths: ["Sources/**", "Package.swift", "Resources/**", ".github/workflows/macos.yml"]
+  pull_request:
+    paths: ["Sources/**", "Package.swift", "Resources/**", ".github/workflows/macos.yml"]
+
+concurrency:
+  group: macos-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build (release, warnings as errors)
+        run: swift build -c release -Xswiftc -warnings-as-errors

@@ -4,9 +4,12 @@
 
 # CoinPulse
 
-**Live crypto prices in your Mac menu bar.**
+**Live crypto prices in your Mac menu bar, and on your Android home screen and lock screen.**
 
 You don't need an API key or an account. Prices stream in real time from Binance.
+
+[![macOS CI](https://github.com/DanilkaShalinda/coinPulse/actions/workflows/macos.yml/badge.svg)](https://github.com/DanilkaShalinda/coinPulse/actions/workflows/macos.yml)
+[![Android CI](https://github.com/DanilkaShalinda/coinPulse/actions/workflows/android.yml/badge.svg)](https://github.com/DanilkaShalinda/coinPulse/actions/workflows/android.yml)
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-black?logo=apple)
 ![Swift](https://img.shields.io/badge/Swift-5.9%2B-F05138?logo=swift&logoColor=white)
@@ -22,6 +25,7 @@ You don't need an API key or an account. Prices stream in real time from Binance
 
 ## Contents
 
+- [Platforms](#platforms)
 - [Why CoinPulse](#why-coinpulse)
 - [Features](#features)
 - [Screenshots](#screenshots)
@@ -34,6 +38,14 @@ You don't need an API key or an account. Prices stream in real time from Binance
 - [Making a release](#making-a-release)
 - [Project structure](#project-structure)
 - [Troubleshooting](#troubleshooting)
+
+## Platforms
+
+| Platform | Folder | Highlights |
+|---|---|---|
+| **macOS** | repo root (this page) | Menu bar ticker with a hover capsule and a watchlist panel |
+| **Android** | [`android/`](android/README.md) | Home screen widgets, prices on the lock screen and status bar, price alerts with their own sounds and vibrations |
+| iOS | `ios/` (planned) | |
 
 ## Why CoinPulse
 
@@ -201,6 +213,8 @@ To regenerate the app icon, run `swift scripts/make-icon.swift`. `release.sh` do
 
 ```
 CoinPulse/
+├── android/                  # Android app (Kotlin, Compose). See android/README.md
+├── .github/workflows/        # CI: macOS build, Android checks and build
 ├── Package.swift
 ├── build-app.sh              # build (and optionally install) the .app
 ├── release.sh                # universal .app + .dmg + .zip, optional notarization
