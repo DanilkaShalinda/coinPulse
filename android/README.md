@@ -138,10 +138,18 @@ Kotlin compiler warnings are also treated as errors.
 
 ## Releasing
 
-`assembleRelease` builds an **unsigned** APK. To publish on Google Play or share a signed APK:
-1. Create an upload key. Keep it out of git.
-2. Add a `signingConfig` that reads the key path and passwords from environment variables or `~/.gradle/gradle.properties`, never from files in the repo.
-3. Build an App Bundle with `./gradlew bundleRelease`.
+Release builds are signed with the Google Play **upload key** when it's configured on your machine, and unsigned otherwise (as on CI).
+
+1. Create an upload key outside the repo, for example `~/coinpulse-upload.jks`, with `keytool -genkeypair`. Back it up.
+2. Add these to `~/.gradle/gradle.properties` (or set them as environment variables). Never put them in the repo:
+   ```properties
+   COINPULSE_UPLOAD_STORE_FILE=/Users/you/coinpulse-upload.jks
+   COINPULSE_UPLOAD_STORE_PASSWORD=…
+   COINPULSE_UPLOAD_KEY_ALIAS=upload
+   COINPULSE_UPLOAD_KEY_PASSWORD=…
+   ```
+3. Build the App Bundle with `./gradlew bundleRelease`. Upload `app/build/outputs/bundle/release/app-release.aab` in Play Console, and turn on **Play App Signing**.
+4. Increase `versionCode` in `app/build.gradle.kts` before every new upload.
 
 Google Play needs a short explanation of the **Live alerts** foreground service (type `dataSync`) in the Play Console.
 
