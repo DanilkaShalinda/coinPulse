@@ -175,6 +175,8 @@ Open them with the ⚙︎ button in the panel or **Settings…** in the right-cl
 - Your CoinMarketCap key is stored in the **macOS Keychain**, never in a plain file.
 - Your watchlist and preferences are stored in `UserDefaults` under the `app.coinpulse.menubar` domain.
 
+Full policy: [Privacy Policy](docs/privacy.md).
+
 ## Build from source
 
 ```bash
